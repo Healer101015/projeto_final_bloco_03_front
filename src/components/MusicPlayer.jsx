@@ -4,8 +4,6 @@ import { SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
 const MusicPlayer = () => {
   const [isMuted, setIsMuted] = useState(true);
   const audioContextRef = useRef(null);
-  const oscillatorRef = useRef(null);
-  const gainNodeRef = useRef(null);
   const isPlayingRef = useRef(false);
 
   const melody = [
@@ -28,7 +26,6 @@ const MusicPlayer = () => {
     isPlayingRef.current = true;
 
     const playNote = (index) => {
-      if (isMuted) return;
       if (!isPlayingRef.current) return;
 
       const item = melody[index % melody.length];
@@ -39,7 +36,7 @@ const MusicPlayer = () => {
       osc.type = 'square'; // Chiptune sound
       osc.frequency.setValueAtTime(item.note, ctx.currentTime);
       
-      gain.gain.setValueAtTime(0.02, ctx.currentTime); // Very soft
+      gain.gain.setValueAtTime(0.015, ctx.currentTime); // Soft
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + item.duration);
       
       osc.connect(gain);
@@ -73,15 +70,14 @@ const MusicPlayer = () => {
   return (
     <button
       onClick={toggleMute}
-      className="text-amber-500 hover:text-amber-400 transition-colors flex items-center gap-1 text-sm font-bold"
+      className="text-amber-500 hover:text-amber-400 transition-colors flex items-center justify-center w-10 h-10 rounded-full bg-stone-800 border-2 border-stone-700 hover:border-amber-600 shadow-md"
       title={isMuted ? "Ligar Música" : "Mutar Música"}
     >
       {isMuted ? (
-        <SpeakerSlash size={20} weight="fill" className="text-stone-500" />
+        <SpeakerSlash size={22} weight="fill" className="text-stone-500" />
       ) : (
-        <SpeakerHigh size={20} weight="fill" className="animate-pulse" />
+        <SpeakerHigh size={22} weight="fill" className="animate-pulse text-amber-500" />
       )}
-      <span className="hidden md:inline">{isMuted ? "Música Off" : "Música On"}</span>
     </button>
   );
 };
