@@ -4,6 +4,7 @@ import { buscar, cadastrar, atualizar } from '../services/Service';
 import { Scroll, Check, CaretLeft, Flask } from '@phosphor-icons/react';
 
 const FormCategoria = () => {
+  const [nome, setNome] = useState('');
   const [descricao, setDescricao] = useState('');
   const [loading, setLoading] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
@@ -20,9 +21,9 @@ const FormCategoria = () => {
 
   const fetchCategory = async () => {
     try {
-      // We can use a temporary state setter to get the data
       const setDadosTemp = (dados) => {
-        setDescricao(dados.descricao || dados.nome || '');
+        setNome(dados.nome || '');
+        setDescricao(dados.descricao || '');
       };
       await buscar(`/categorias/${id}`, setDadosTemp);
     } catch (err) {
@@ -35,7 +36,7 @@ const FormCategoria = () => {
     e.preventDefault();
     setLoading(true);
 
-    const payload = { descricao };
+    const payload = { nome, descricao };
 
     try {
       if (isEdit) {
@@ -47,7 +48,7 @@ const FormCategoria = () => {
       navigate('/categorias');
     } catch (err) {
       console.error('Erro ao salvar categoria:', err);
-      alert('Falha ao registrar a ordem nos arquivos.');
+      alert('Falha ao registrar a ordem nos arquivos. Verifique se preencheu todos os campos.');
       setLoading(false);
     }
   };
@@ -65,10 +66,10 @@ const FormCategoria = () => {
           {isEdit ? 'Retificar Ordem' : 'Nova Ordem de Alquimia'}
         </h1>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="descricao" className="block text-sm font-bold text-stone-700 mb-2">
-              Descrição da Ordem (Nome da Categoria)
+            <label htmlFor="nome" className="block text-sm font-bold text-stone-700 mb-1">
+              Nome da Ordem
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
@@ -76,15 +77,34 @@ const FormCategoria = () => {
               </span>
               <input
                 type="text"
+                id="nome"
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                placeholder="Ex: Poções de Cura"
+                required
+                className="w-full pl-10 pr-4 py-2 bg-white border-2 border-stone-300 rounded-lg focus:border-amber-600 outline-none transition-colors text-stone-800"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="descricao" className="block text-sm font-bold text-stone-700 mb-1">
+              Descrição do Pergaminho
+            </label>
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
+                <Scroll size={18} />
+              </span>
+              <input
+                type="text"
                 id="descricao"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}
-                placeholder="Ex: Poções de Vida, Antídotos..."
+                placeholder="Ex: Elixires vitais e restauradores de vida"
                 required
-                className="w-full pl-10 pr-4 py-3 bg-white border-2 border-stone-300 rounded-lg focus:border-amber-600 outline-none transition-colors text-stone-800 placeholder-stone-400"
+                className="w-full pl-10 pr-4 py-2 bg-white border-2 border-stone-300 rounded-lg focus:border-amber-600 outline-none transition-colors text-stone-800"
               />
             </div>
-            <p className="text-xs text-stone-500 mt-1">Escreva com clareza para os arquivos reais.</p>
           </div>
 
           <div className="pt-4">
