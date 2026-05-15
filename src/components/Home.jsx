@@ -9,9 +9,9 @@ import gif2 from '../assets/5ce9f58a58975cb615bbbbefa1cd3def.gif';
 
 const Home = () => {
   return (
-    <main className="flex-grow bg-stone-100 font-serif text-stone-800 relative">
-      {/* Falling Embers Effect */}
-      <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden h-[100vh]">
+    <main className="flex-grow bg-stone-900 font-serif text-stone-100 relative min-h-screen">
+      {/* Falling Embers Effect - Now covers the whole page */}
+      <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden h-full">
         <div className="ember"></div>
         <div className="ember"></div>
         <div className="ember"></div>
@@ -30,7 +30,7 @@ const Home = () => {
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-40 z-0"
+          className="absolute inset-0 w-full h-full object-cover opacity-30 z-0"
         >
           <source src={heroVideo} type="video/mp4" />
           Seu navegador não suporta vídeos.
@@ -68,9 +68,9 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Prophecy Section - "Obra de Arte" */}
+      {/* Prophecy Section */}
       <section className="py-16 bg-stone-900 text-amber-100 border-b-2 border-amber-800 relative">
-        <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/brick-wall.png')]"></div>
+        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/brick-wall.png')]"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <span className="text-amber-600 font-bold uppercase tracking-widest text-xs">Escrito nas Estrelas</span>
           <h2 className="text-3xl font-bold mb-4 mt-2 font-serif flex items-center justify-center gap-2">
@@ -83,45 +83,48 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Services/Features Section */}
-      <section className="py-16 bg-amber-50 border-b-2 border-stone-300 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/parchment.png')]"></div>
+      {/* Services/Features Section - Now Dark/Gray */}
+      <section className="py-16 bg-stone-800 border-b-2 border-amber-800/20 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]"></div>
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-stone-800 flex items-center justify-center gap-2">
+            <h2 className="text-3xl font-bold text-amber-100 flex items-center justify-center gap-2">
               <Scroll size={32} className="text-amber-700" /> Vantagens da Nossa Guilda
             </h2>
-            <p className="text-stone-600 mt-2">Por que confiar em nossos alquimistas?</p>
+            <p className="text-stone-400 mt-2">Por que confiar em nossos alquimistas?</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-stone-100 border-2 border-amber-900/20 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
-              <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-200 flex items-center justify-center">
+            {/* Feature 1 */}
+            <div className="bg-stone-700 border-2 border-amber-900/40 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
+              <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-800 flex items-center justify-center">
                 <img src={gif1} alt="Mensageiro" className="w-full h-full object-cover" />
               </div>
-              <h3 className="font-bold text-xl text-stone-800 group-hover:text-amber-700 transition-colors">Voo do Grifo</h3>
-              <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+              <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Voo do Grifo</h3>
+              <p className="text-sm text-stone-300 mt-2 leading-relaxed">
                 Nossos mensageiros alados entregam seus elixires em qualquer taverna em até 2 horas.
               </p>
             </div>
 
-            <div className="bg-stone-100 border-2 border-amber-900/20 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
-              <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-200 flex items-center justify-center">
+            {/* Feature 2 */}
+            <div className="bg-stone-700 border-2 border-amber-900/40 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
+              <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-800 flex items-center justify-center">
                 <img src={gif2} alt="Qualidade" className="w-full h-full object-cover" />
               </div>
-              <h3 className="font-bold text-xl text-stone-800 group-hover:text-amber-700 transition-colors">Selo do Conselho</h3>
-              <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+              <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Selo do Conselho</h3>
+              <p className="text-sm text-stone-300 mt-2 leading-relaxed">
                 Cada erva e poção é testada e aprovada pelo Alto Conselho de Magos do reino.
               </p>
             </div>
 
-            <div className="bg-stone-100 border-2 border-amber-900/20 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
-              <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-200 flex items-center justify-center">
+            {/* Feature 3 */}
+            <div className="bg-stone-700 border-2 border-amber-900/40 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
+              <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-800 flex items-center justify-center">
                 <img src={smallGif} alt="Sempre Aberto" className="w-full h-full object-cover" />
               </div>
-              <h3 className="font-bold text-xl text-stone-800 group-hover:text-amber-700 transition-colors">Chama Eterna</h3>
-              <p className="text-sm text-stone-600 mt-2 leading-relaxed">
+              <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Chama Eterna</h3>
+              <p className="text-sm text-stone-300 mt-2 leading-relaxed">
                 Nossos balcões nunca fecham. Atendimento dia e noite para aventureiros feridos.
               </p>
             </div>
@@ -129,49 +132,49 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="py-16 bg-stone-100">
+      {/* Categories Section - Now Dark/Gray */}
+      <section className="py-16 bg-stone-900">
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-10 border-b-2 border-stone-300 pb-4">
-            <h2 className="text-3xl font-bold text-stone-800 flex items-center gap-2">
+          <div className="flex justify-between items-center mb-10 border-b-2 border-amber-800/20 pb-4">
+            <h2 className="text-3xl font-bold text-amber-100 flex items-center gap-2">
               <Scroll size={32} className="text-amber-700" /> Ordens e Categorias
             </h2>
-            <Link to="/categorias" className="text-amber-700 font-bold hover:text-amber-800 transition-colors flex items-center gap-1">
+            <Link to="/categorias" className="text-amber-500 font-bold hover:text-amber-400 transition-colors flex items-center gap-1">
               Ver Todas <CaretRight size={16} weight="bold" />
             </Link>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-amber-50 p-6 rounded-lg text-center border-2 border-stone-300 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-200 text-amber-700 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-300">
+            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
+              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
                 <Flask size={32} weight="fill" />
               </div>
-              <h3 className="font-bold text-lg text-stone-800 group-hover:text-amber-700 transition-colors">Poções de Cura</h3>
-              <p className="text-xs text-stone-500 mt-1">Elixires vitais</p>
+              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Poções de Cura</h3>
+              <p className="text-xs text-stone-400 mt-1">Elixires vitais</p>
             </div>
 
-            <div className="bg-amber-50 p-6 rounded-lg text-center border-2 border-stone-300 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-200 text-amber-700 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-300">
+            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
+              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
                 <Heartbeat size={32} weight="fill" />
               </div>
-              <h3 className="font-bold text-lg text-stone-800 group-hover:text-amber-700 transition-colors">Ervas Naturais</h3>
-              <p className="text-xs text-stone-500 mt-1">Raízes e folhas</p>
+              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Ervas Naturais</h3>
+              <p className="text-xs text-stone-400 mt-1">Raízes e folhas</p>
             </div>
 
-            <div className="bg-amber-50 p-6 rounded-lg text-center border-2 border-stone-300 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-200 text-amber-700 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-300">
+            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
+              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
                 <Scroll size={32} weight="fill" />
               </div>
-              <h3 className="font-bold text-lg text-stone-800 group-hover:text-amber-700 transition-colors">Pergaminhos</h3>
-              <p className="text-xs text-stone-500 mt-1">Fórmulas antigas</p>
+              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Pergaminhos</h3>
+              <p className="text-xs text-stone-400 mt-1">Fórmulas antigas</p>
             </div>
 
-            <div className="bg-amber-50 p-6 rounded-lg text-center border-2 border-stone-300 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-200 text-amber-700 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-300">
+            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
+              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
                 <Sword size={32} weight="fill" />
               </div>
-              <h3 className="font-bold text-lg text-stone-800 group-hover:text-amber-700 transition-colors">Antídotos</h3>
-              <p className="text-xs text-stone-500 mt-1">Contra venenos</p>
+              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Antídotos</h3>
+              <p className="text-xs text-stone-400 mt-1">Contra venenos</p>
             </div>
           </div>
         </div>

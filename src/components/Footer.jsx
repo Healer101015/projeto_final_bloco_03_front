@@ -12,10 +12,10 @@ const Footer = () => {
         <div>
           <div className="flex items-center gap-2 text-amber-500 font-bold text-2xl mb-4">
             <Flask size={32} weight="fill" className="text-amber-600" />
-            <span>Botica Medieval</span>
+            <span>A Taverna Das Poções</span>
           </div>
           <p className="text-sm leading-relaxed mb-6 text-stone-400">
-            Sua botica de confiança no reino. Elixires, poções e ervas medicinais entregues diretamente na sua taverna ou castelo.
+            Sua taverna de confiança no reino. Elixires, poções e ervas medicinais entregues diretamente na sua mesa ou castelo.
           </p>
           <div className="flex gap-4 text-stone-300">
             <a href="#" className="hover:text-amber-500 transition-colors">
@@ -61,14 +61,14 @@ const Footer = () => {
           </div>
           <h3 className="text-amber-100 font-bold mb-2 text-sm">Pombo Correio</h3>
           <p className="text-sm">0800 123 4567 (Voz)</p>
-          <p className="text-sm">contato@boticamedieval.com.br</p>
+          <p className="text-sm">contato@atavernadaspocoes.com.br</p>
         </div>
       </div>
 
       {/* Bottom Footer */}
       <div className="border-t border-stone-800 py-6 text-sm text-center bg-stone-950">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>&copy; {currentYear} Botica Medieval. Todos os direitos reservados aos ferreiros e alquimistas.</p>
+          <p>&copy; {currentYear} A Taverna Das Poções. Todos os direitos reservados aos ferreiros e alquimistas.</p>
           <p className="text-xs text-stone-600">
             Reino de Fantasia | CNPJ: 00.000.000/0001-00 | Rua do Castelo, 123
           </p>
