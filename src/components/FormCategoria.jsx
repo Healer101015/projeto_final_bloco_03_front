@@ -1,0 +1,111 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import { buscar, cadastrar, atualizar } from '../services/Service';
+import { Scroll, Check, CaretLeft, Flask } from '@phosphor-icons/react';
+
+const FormCategoria = () => {
+  const [descricao, setDescricao] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
+  
+  const navigate = useNavigate();
+  const { id } = useParams();
+
+  useEffect(() => {
+    if (id) {
+      setIsEdit(true);
+      fetchCategory();
+    }
+  }, [id]);
+
+  const fetchCategory = async () => {
+    try {
+      // We can use a temporary state setter to get the data
+      const setDadosTemp = (dados) => {
+        setDescricao(dados.descricao || dados.nome || '');
+      };
+      await buscar(`/categorias/${id}`, setDadosTemp);
+    } catch (err) {
+      console.error('Erro ao buscar categoria:', err);
+      alert('Falha ao ler os registros da ordem.');
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const payload = { descricao };
+
+    try {
+      if (isEdit) {
+        await atualizar(`/categorias/${id}`, payload, () => {});
+      } else {
+        await cadastrar('/categorias', payload, () => {});
+      }
+      setLoading(false);
+      navigate('/categorias');
+    } catch (err) {
+      console.error('Erro ao salvar categoria:', err);
+      alert('Falha ao registrar a ordem nos arquivos.');
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8 bg-stone-100 font-serif text-stone-800 min-h-screen flex justify-center items-center">
+      <div className="bg-amber-50 border-2 border-stone-300 rounded-lg shadow-xl max-w-lg w-full p-8 relative">
+        
+        <Link to="/categorias" className="text-stone-600 hover:text-amber-700 flex items-center gap-1 mb-6 transition-colors">
+          <CaretLeft size={16} weight="bold" /> Voltar aos Arquivos
+        </Link>
+
+        <h1 className="text-2xl font-bold flex items-center gap-2 mb-6 text-stone-900 border-b-2 border-stone-300 pb-2">
+          <Scroll size={28} className="text-amber-700" /> 
+          {isEdit ? 'Retificar Ordem' : 'Nova Ordem de Alquimia'}
+        </h1>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label htmlFor="descricao" className="block text-sm font-bold text-stone-700 mb-2">
+              Descrição da Ordem (Nome da Categoria)
+            </label>
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
+                <Flask size={18} />
+              </span>
+              <input
+                type="text"
+                id="descricao"
+                value={descricao}
+                onChange={(e) => setDescricao(e.target.value)}
+                placeholder="Ex: Poções de Vida, Antídotos..."
+                required
+                className="w-full pl-10 pr-4 py-3 bg-white border-2 border-stone-300 rounded-lg focus:border-amber-600 outline-none transition-colors text-stone-800 placeholder-stone-400"
+              />
+            </div>
+            <p className="text-xs text-stone-500 mt-1">Escreva com clareza para os arquivos reais.</p>
+          </div>
+
+          <div className="pt-4">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-amber-700 text-amber-50 px-6 py-3 rounded-lg font-bold hover:bg-amber-600 transition-colors flex items-center justify-center gap-2 shadow-md border-2 border-amber-900 disabled:bg-stone-400 disabled:border-stone-500 disabled:cursor-not-allowed"
+            >
+              {loading ? (
+                'Registrando...'
+              ) : (
+                <>
+                  <Check size={20} weight="bold" /> {isEdit ? 'Atualizar Pergaminho' : 'Selar Ordem'}
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default FormCategoria;
