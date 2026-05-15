@@ -6,13 +6,28 @@ const MusicPlayer = () => {
   const audioContextRef = useRef(null);
   const isPlayingRef = useRef(false);
 
+  // Melancolic A minor melody (longer to be less repetitive)
   const melody = [
-    { note: 261.63, duration: 0.5 }, // C4
-    { note: 329.63, duration: 0.5 }, // E4
-    { note: 392.00, duration: 0.5 }, // G4
-    { note: 523.25, duration: 0.5 }, // C5
-    { note: 392.00, duration: 0.5 }, // G4
-    { note: 329.63, duration: 0.5 }, // E4
+    // Part A: Am
+    { note: 220.00, duration: 0.6 }, // A3
+    { note: 261.63, duration: 0.6 }, // C4
+    { note: 329.63, duration: 0.6 }, // E4
+    { note: 440.00, duration: 0.6 }, // A4
+    // Part B: Dm
+    { note: 293.66, duration: 0.6 }, // D4
+    { note: 349.23, duration: 0.6 }, // F4
+    { note: 440.00, duration: 0.6 }, // A4
+    { note: 587.33, duration: 0.6 }, // D5
+    // Part C: Em
+    { note: 329.63, duration: 0.6 }, // E4
+    { note: 392.00, duration: 0.6 }, // G4
+    { note: 493.88, duration: 0.6 }, // B4
+    { note: 659.25, duration: 0.6 }, // E5
+    // Part D: Resolution Am
+    { note: 440.00, duration: 0.6 }, // A4
+    { note: 329.63, duration: 0.6 }, // E4
+    { note: 261.63, duration: 0.6 }, // C4
+    { note: 220.00, duration: 1.2 }, // A3 (longer pause at the end)
   ];
 
   const playMelody = () => {
@@ -36,7 +51,7 @@ const MusicPlayer = () => {
       osc.type = 'square'; // Chiptune sound
       osc.frequency.setValueAtTime(item.note, ctx.currentTime);
       
-      gain.gain.setValueAtTime(0.015, ctx.currentTime); // Soft
+      gain.gain.setValueAtTime(0.01, ctx.currentTime); // Even softer for melancholic feel
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + item.duration);
       
       osc.connect(gain);
