@@ -6,7 +6,9 @@ import bigGif from '../assets/day-2-the-retro-pixel-art-design-full-ai-v0-9mkujk
 import smallGif from '../assets/e619260a9a2aa8dfa91654e9906ba0b1.gif';
 import gif1 from '../assets/293263670b8780146ab0c4e40a2ea890.gif';
 import gif2 from '../assets/5ce9f58a58975cb615bbbbefa1cd3def.gif';
-import gif3 from '../assets/e6ca9e36738259.5727c4e790a74.gif'; // The 5th gif I saw in assets
+import gif3 from '../assets/e6ca9e36738259.5727c4e790a74.gif';
+import pocaoGif from '../assets/pocao.gif';
+import ervasNaturaisGif from '../assets/ervasNaturais.gif';
 
 const Home = () => {
   return (
@@ -145,10 +147,10 @@ const Home = () => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* Card 1 */}
+            {/* Card 1: Poções de Cura */}
             <div className="bg-stone-800 rounded-lg overflow-hidden border-2 border-amber-900/40 hover:border-amber-500 transition-all group cursor-pointer flex flex-col h-[400px] shadow-2xl">
               <div className="h-2/3 bg-stone-700 relative overflow-hidden border-b-2 border-amber-900/40">
-                <img src={gif1} alt="Poções" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <img src={pocaoGif} alt="Poções" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-800 to-transparent"></div>
               </div>
               <div className="p-6 flex-grow flex flex-col justify-between bg-stone-800">
@@ -163,10 +165,10 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Card 2 */}
+            {/* Card 2: Ervas Naturais */}
             <div className="bg-stone-800 rounded-lg overflow-hidden border-2 border-amber-900/40 hover:border-amber-500 transition-all group cursor-pointer flex flex-col h-[400px] shadow-2xl">
               <div className="h-2/3 bg-stone-700 relative overflow-hidden border-b-2 border-amber-900/40">
-                <img src={gif2} alt="Ervas" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <img src={ervasNaturaisGif} alt="Ervas" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-800 to-transparent"></div>
               </div>
               <div className="p-6 flex-grow flex flex-col justify-between bg-stone-800">
