@@ -1,77 +1,76 @@
 import React from 'react';
-import { FacebookLogo, InstagramLogo, TwitterLogo, Prescription, CreditCard, Bank, PixLogo } from '@phosphor-icons/react';
+import { FacebookLogo, InstagramLogo, TwitterLogo, Flask, CreditCard, Bank, PixLogo, Scroll } from '@phosphor-icons/react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-400 border-t border-gray-800">
+    <footer className="bg-stone-900 text-stone-400 font-serif border-t-4 border-amber-800">
       {/* Main Footer */}
-      <div className="container mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div className="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-12">
         {/* Brand & About */}
         <div>
-          <div className="flex items-center gap-2 text-white font-bold text-2xl mb-4">
-            <Prescription size={32} weight="fill" className="text-emerald-500" />
-            <span>FarmaViva</span>
+          <div className="flex items-center gap-2 text-amber-500 font-bold text-2xl mb-4">
+            <Flask size={32} weight="fill" className="text-amber-600" />
+            <span>Botica Medieval</span>
           </div>
-          <p className="text-sm leading-relaxed mb-6">
-            Sua farmácia online de confiança. Cuidado, saúde e bem-estar entregues diretamente na sua porta.
+          <p className="text-sm leading-relaxed mb-6 text-stone-400">
+            Sua botica de confiança no reino. Elixires, poções e ervas medicinais entregues diretamente na sua taverna ou castelo.
           </p>
-          <div className="flex gap-4 text-white">
-            <a href="#" className="hover:text-emerald-500 transition-colors">
+          <div className="flex gap-4 text-stone-300">
+            <a href="#" className="hover:text-amber-500 transition-colors">
               <FacebookLogo size={24} weight="fill" />
             </a>
-            <a href="#" className="hover:text-emerald-500 transition-colors">
+            <a href="#" className="hover:text-amber-500 transition-colors">
               <InstagramLogo size={24} weight="fill" />
             </a>
-            <a href="#" className="hover:text-emerald-500 transition-colors">
+            <a href="#" className="hover:text-amber-500 transition-colors">
               <TwitterLogo size={24} weight="fill" />
             </a>
           </div>
         </div>
 
-        {/* Links: Categorias */}
+        {/* Links: Guildas (Categorias) */}
         <div>
-          <h3 className="text-white font-semibold mb-4 text-lg">Categorias</h3>
+          <h3 className="text-amber-100 font-bold mb-4 text-lg">Guildas & Ordens</h3>
           <ul className="space-y-3 text-sm">
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Medicamentos</a></li>
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Beleza & Higiene</a></li>
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Infantil</a></li>
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Suplementos</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Poções de Cura</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Ervas Naturais</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Pergaminhos Antigos</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Antídotos</a></li>
           </ul>
         </div>
 
         {/* Links: Ajuda */}
         <div>
-          <h3 className="text-white font-semibold mb-4 text-lg">Ajuda</h3>
+          <h3 className="text-amber-100 font-bold mb-4 text-lg">Pergaminhos de Ajuda</h3>
           <ul className="space-y-3 text-sm">
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Fale Conosco</a></li>
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Dúvidas Frequentes</a></li>
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Políticas de Entrega</a></li>
-            <li><a href="#" className="hover:text-emerald-500 transition-colors">Privacidade</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Fale com o Taberneiro</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Perguntas Frequentes</a></li>
+            <li><a href="#" className="hover:text-amber-500 transition-colors">Leis do Reino (Privacidade)</a></li>
           </ul>
         </div>
 
         {/* Payment & Contact */}
         <div>
-          <h3 className="text-white font-semibold mb-4 text-lg">Formas de Pagamento</h3>
-          <div className="flex gap-3 text-white mb-6">
-            <CreditCard size={32} weight="fill" className="text-gray-600" />
-            <Bank size={32} weight="fill" className="text-gray-600" />
-            <span className="text-xs bg-gray-800 px-2 py-1 rounded text-white self-center">PIX</span>
+          <h3 className="text-amber-100 font-bold mb-4 text-lg">Trocas (Pagamento)</h3>
+          <div className="flex gap-3 text-stone-400 mb-6">
+            <CreditCard size={32} weight="fill" className="text-amber-700" />
+            <Bank size={32} weight="fill" className="text-amber-700" />
+            <span className="text-xs bg-stone-800 px-2 py-1 rounded text-amber-500 self-center border border-amber-700">Moedas de Ouro</span>
           </div>
-          <h3 className="text-white font-semibold mb-2 text-sm">Central de Atendimento</h3>
-          <p className="text-sm">0800 123 4567</p>
-          <p className="text-sm">atendimento@farmaviva.com.br</p>
+          <h3 className="text-amber-100 font-bold mb-2 text-sm">Pombo Correio</h3>
+          <p className="text-sm">0800 123 4567 (Voz)</p>
+          <p className="text-sm">contato@boticamedieval.com.br</p>
         </div>
       </div>
 
       {/* Bottom Footer */}
-      <div className="border-t border-gray-800 py-6 text-sm text-center">
+      <div className="border-t border-stone-800 py-6 text-sm text-center bg-stone-950">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>&copy; {currentYear} FarmaViva. Todos os direitos reservados.</p>
-          <p className="text-xs text-gray-600">
-            FarmaViva S.A. | CNPJ: 00.000.000/0001-00 | Rua da Saúde, 123, Centro - SP
+          <p>&copy; {currentYear} Botica Medieval. Todos os direitos reservados aos ferreiros e alquimistas.</p>
+          <p className="text-xs text-stone-600">
+            Reino de Fantasia | CNPJ: 00.000.000/0001-00 | Rua do Castelo, 123
           </p>
         </div>
       </div>
