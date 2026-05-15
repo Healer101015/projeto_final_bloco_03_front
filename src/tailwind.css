@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+@layer utilities {
+  @keyframes fall {
+    0% {
+      transform: translateY(-10vh) translateX(0) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) translateX(50px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .ember {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #f59e0b; /* amber-500 */
+    border-radius: 50%;
+    filter: blur(2px);
+    animation: fall linear infinite;
+  }
+
+  .ember:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; }
+  .ember:nth-child(2) { left: 30%; animation-duration: 7s; animation-delay: 2s; }
+  .ember:nth-child(3) { left: 50%; animation-duration: 6s; animation-delay: 1s; }
+  .ember:nth-child(4) { left: 70%; animation-duration: 8s; animation-delay: 3s; }
+  .ember:nth-child(5) { left: 90%; animation-duration: 5s; animation-delay: 0.5s; }
+  .ember:nth-child(6) { left: 20%; animation-duration: 9s; animation-delay: 4s; }
+  .ember:nth-child(7) { left: 40%; animation-duration: 6s; animation-delay: 2.5s; }
+  .ember:nth-child(8) { left: 60%; animation-duration: 7s; animation-delay: 1.5s; }
+  .ember:nth-child(9) { left: 80%; animation-duration: 8s; animation-delay: 0.2s; }
+}

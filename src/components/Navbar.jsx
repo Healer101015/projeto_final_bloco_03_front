@@ -30,6 +30,9 @@ const Navbar = () => {
           <Link to="/categorias" className="hover:text-amber-400 transition-colors flex items-center gap-1">
             <Scroll size={20} className="inline" /> Categorias
           </Link>
+          <Link to="/produtos" className="hover:text-amber-400 transition-colors flex items-center gap-1">
+            <Flask size={20} className="inline" /> Produtos
+          </Link>
           <Link to="/sobre" className="hover:text-amber-400 transition-colors">Sobre</Link>
           <Link to="/contato" className="hover:text-amber-400 transition-colors">Contato</Link>
         </nav>
