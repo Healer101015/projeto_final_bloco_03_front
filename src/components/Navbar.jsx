@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, User, Heart, MagnifyingGlass, Flask, Scroll } from '@phosphor-icons/react';
+import MusicPlayer from './MusicPlayer';
 
 const Navbar = () => {
   return (
@@ -39,6 +40,7 @@ const Navbar = () => {
 
         {/* Actions */}
         <div className="flex gap-6 items-center text-stone-300">
+          <MusicPlayer />
           <button className="hover:text-amber-400 transition-colors relative">
             <Heart size={24} weight="fill" className="text-red-700" />
             <span className="absolute -top-2 -right-2 bg-amber-600 text-stone-900 text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border border-stone-900">0</span>
