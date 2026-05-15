@@ -3,8 +3,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Footer from './components/Footer';
-import CategoryList from './components/CategoryList';
-import CategoryForm from './components/CategoryForm';
 
 function App() {
   return (
@@ -14,11 +12,11 @@ function App() {
         
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/categorias" element={<CategoryList />} />
-          <Route path="/categorias/nova" element={<CategoryForm />} />
-          <Route path="/categorias/editar/:id" element={<CategoryForm />} />
-          <Route path="/sobre" element={<div className="container mx-auto p-8 flex-grow">Sobre Nós (Em breve nos arquivos)</div>} />
-          <Route path="/contato" element={<div className="container mx-auto p-8 flex-grow">Contato (Envie um pombo correio)</div>} />
+          <Route path="/categorias" element={<div className="container mx-auto p-8 flex-grow text-center text-2xl font-bold text-stone-600 mt-20">📜 Lista de Categorias (Disponível na Parte 3)</div>} />
+          <Route path="/categorias/nova" element={<div className="container mx-auto p-8 flex-grow text-center text-2xl font-bold text-stone-600 mt-20">📜 Cadastrar Categoria (Disponível na Parte 3)</div>} />
+          <Route path="/categorias/editar/:id" element={<div className="container mx-auto p-8 flex-grow text-center text-2xl font-bold text-stone-600 mt-20">📜 Editar Categoria (Disponível na Parte 3)</div>} />
+          <Route path="/sobre" element={<div className="container mx-auto p-8 flex-grow text-center text-xl text-stone-600 mt-20">Sobre Nós (Em breve nos arquivos)</div>} />
+          <Route path="/contato" element={<div className="container mx-auto p-8 flex-grow text-center text-xl text-stone-600 mt-20">Contato (Envie um pombo correio)</div>} />
         </Routes>
 
         <Footer />
