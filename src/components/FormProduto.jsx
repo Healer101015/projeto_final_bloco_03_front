@@ -59,7 +59,7 @@ const FormProduto = () => {
 
     try {
       if (isEdit) {
-        await atualizar(`/produtos/${id}`, payload, () => {});
+        await atualizar('/produtos', { id: parseInt(id), ...payload }, () => {});
       } else {
         await cadastrar('/produtos', payload, () => {});
       }

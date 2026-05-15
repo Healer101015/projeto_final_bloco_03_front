@@ -40,7 +40,7 @@ const FormCategoria = () => {
 
     try {
       if (isEdit) {
-        await atualizar(`/categorias/${id}`, payload, () => {});
+        await atualizar('/categorias', { id: parseInt(id), ...payload }, () => {});
       } else {
         await cadastrar('/categorias', payload, () => {});
       }
