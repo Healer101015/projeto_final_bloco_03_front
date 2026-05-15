@@ -6,11 +6,12 @@ import bigGif from '../assets/day-2-the-retro-pixel-art-design-full-ai-v0-9mkujk
 import smallGif from '../assets/e619260a9a2aa8dfa91654e9906ba0b1.gif';
 import gif1 from '../assets/293263670b8780146ab0c4e40a2ea890.gif';
 import gif2 from '../assets/5ce9f58a58975cb615bbbbefa1cd3def.gif';
+import gif3 from '../assets/e6ca9e36738259.5727c4e790a74.gif'; // The 5th gif I saw in assets
 
 const Home = () => {
   return (
     <main className="flex-grow bg-stone-900 font-serif text-stone-100 relative min-h-screen">
-      {/* Falling Embers Effect - Now covers the whole page */}
+      {/* Falling Embers Effect */}
       <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden h-full">
         <div className="ember"></div>
         <div className="ember"></div>
@@ -23,7 +24,7 @@ const Home = () => {
         <div className="ember"></div>
       </div>
 
-      {/* Hero Section - The Alchemist Lab with Video Background */}
+      {/* Hero Section */}
       <section className="relative text-stone-100 py-24 border-b-4 border-amber-800 overflow-hidden bg-stone-900">
         <video
           autoPlay
@@ -83,7 +84,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Services/Features Section - Now Dark/Gray */}
+      {/* Services/Features Section */}
       <section className="py-16 bg-stone-800 border-b-2 border-amber-800/20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]"></div>
         
@@ -96,7 +97,6 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Feature 1 */}
             <div className="bg-stone-700 border-2 border-amber-900/40 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
               <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-800 flex items-center justify-center">
                 <img src={gif1} alt="Mensageiro" className="w-full h-full object-cover" />
@@ -107,7 +107,6 @@ const Home = () => {
               </p>
             </div>
 
-            {/* Feature 2 */}
             <div className="bg-stone-700 border-2 border-amber-900/40 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
               <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-800 flex items-center justify-center">
                 <img src={gif2} alt="Qualidade" className="w-full h-full object-cover" />
@@ -118,7 +117,6 @@ const Home = () => {
               </p>
             </div>
 
-            {/* Feature 3 */}
             <div className="bg-stone-700 border-2 border-amber-900/40 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all group flex flex-col items-center p-6 text-center">
               <div className="w-20 h-20 rounded-full overflow-hidden mb-4 border-2 border-amber-700 bg-stone-800 flex items-center justify-center">
                 <img src={smallGif} alt="Sempre Aberto" className="w-full h-full object-cover" />
@@ -132,10 +130,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Categories Section - Now Dark/Gray */}
-      <section className="py-16 bg-stone-900">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-10 border-b-2 border-amber-800/20 pb-4">
+      {/* Categories Section - Tarot Card Style */}
+      <section className="py-16 bg-stone-900 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/brick-wall.png')]"></div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex justify-between items-center mb-12 border-b-2 border-amber-800/20 pb-4">
             <h2 className="text-3xl font-bold text-amber-100 flex items-center gap-2">
               <Scroll size={32} className="text-amber-700" /> Ordens e Categorias
             </h2>
@@ -144,37 +144,77 @@ const Home = () => {
             </Link>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
-                <Flask size={32} weight="fill" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Card 1 */}
+            <div className="bg-stone-800 rounded-lg overflow-hidden border-2 border-amber-900/40 hover:border-amber-500 transition-all group cursor-pointer flex flex-col h-[400px] shadow-2xl">
+              <div className="h-2/3 bg-stone-700 relative overflow-hidden border-b-2 border-amber-900/40">
+                <img src={gif1} alt="Poções" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-800 to-transparent"></div>
               </div>
-              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Poções de Cura</h3>
-              <p className="text-xs text-stone-400 mt-1">Elixires vitais</p>
+              <div className="p-6 flex-grow flex flex-col justify-between bg-stone-800">
+                <div>
+                  <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Poções de Cura</h3>
+                  <p className="text-xs text-stone-400 mt-1">Elixires vitais e restauradores</p>
+                </div>
+                <div className="flex justify-between items-center mt-4">
+                  <span className="text-xs text-stone-500 font-mono">ORDEM #01</span>
+                  <Flask size={24} className="text-amber-700 group-hover:text-amber-500 transition-colors" weight="fill" />
+                </div>
+              </div>
             </div>
 
-            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
-                <Heartbeat size={32} weight="fill" />
+            {/* Card 2 */}
+            <div className="bg-stone-800 rounded-lg overflow-hidden border-2 border-amber-900/40 hover:border-amber-500 transition-all group cursor-pointer flex flex-col h-[400px] shadow-2xl">
+              <div className="h-2/3 bg-stone-700 relative overflow-hidden border-b-2 border-amber-900/40">
+                <img src={gif2} alt="Ervas" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-800 to-transparent"></div>
               </div>
-              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Ervas Naturais</h3>
-              <p className="text-xs text-stone-400 mt-1">Raízes e folhas</p>
+              <div className="p-6 flex-grow flex flex-col justify-between bg-stone-800">
+                <div>
+                  <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Ervas Naturais</h3>
+                  <p className="text-xs text-stone-400 mt-1">Raízes e folhas colhidas na lua</p>
+                </div>
+                <div className="flex justify-between items-center mt-4">
+                  <span className="text-xs text-stone-500 font-mono">ORDEM #02</span>
+                  <Heartbeat size={24} className="text-amber-700 group-hover:text-amber-500 transition-colors" weight="fill" />
+                </div>
+              </div>
             </div>
 
-            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
-                <Scroll size={32} weight="fill" />
+            {/* Card 3 */}
+            <div className="bg-stone-800 rounded-lg overflow-hidden border-2 border-amber-900/40 hover:border-amber-500 transition-all group cursor-pointer flex flex-col h-[400px] shadow-2xl">
+              <div className="h-2/3 bg-stone-700 relative overflow-hidden border-b-2 border-amber-900/40">
+                <img src={gif3} alt="Pergaminhos" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-800 to-transparent"></div>
               </div>
-              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Pergaminhos</h3>
-              <p className="text-xs text-stone-400 mt-1">Fórmulas antigas</p>
+              <div className="p-6 flex-grow flex flex-col justify-between bg-stone-800">
+                <div>
+                  <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Pergaminhos</h3>
+                  <p className="text-xs text-stone-400 mt-1">Fórmulas antigas e feitiços</p>
+                </div>
+                <div className="flex justify-between items-center mt-4">
+                  <span className="text-xs text-stone-500 font-mono">ORDEM #03</span>
+                  <Scroll size={24} className="text-amber-700 group-hover:text-amber-500 transition-colors" weight="fill" />
+                </div>
+              </div>
             </div>
 
-            <div className="bg-stone-800 p-6 rounded-lg text-center border-2 border-amber-900/20 hover:border-amber-600 hover:shadow-lg transition-all cursor-pointer group flex flex-col items-center">
-              <div className="bg-stone-700 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-amber-700 group-hover:text-amber-50 transition-colors border border-stone-600">
-                <Sword size={32} weight="fill" />
+            {/* Card 4 */}
+            <div className="bg-stone-800 rounded-lg overflow-hidden border-2 border-amber-900/40 hover:border-amber-500 transition-all group cursor-pointer flex flex-col h-[400px] shadow-2xl">
+              <div className="h-2/3 bg-stone-700 relative overflow-hidden border-b-2 border-amber-900/40">
+                <img src={smallGif} alt="Antídotos" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-800 to-transparent"></div>
               </div>
-              <h3 className="font-bold text-lg text-amber-100 group-hover:text-amber-500 transition-colors">Antídotos</h3>
-              <p className="text-xs text-stone-400 mt-1">Contra venenos</p>
+              <div className="p-6 flex-grow flex flex-col justify-between bg-stone-800">
+                <div>
+                  <h3 className="font-bold text-xl text-amber-100 group-hover:text-amber-500 transition-colors">Antídotos</h3>
+                  <p className="text-xs text-stone-400 mt-1">Contra venenos e maldições</p>
+                </div>
+                <div className="flex justify-between items-center mt-4">
+                  <span className="text-xs text-stone-500 font-mono">ORDEM #04</span>
+                  <Sword size={24} className="text-amber-700 group-hover:text-amber-500 transition-colors" weight="fill" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
